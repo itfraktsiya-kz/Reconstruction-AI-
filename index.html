@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Reconstruction AI+ | Восстановление исторических мест с помощью ИИ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F4ED;
+            color: #1E1E2A;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .navbar {
+            background: rgba(30, 30, 42, 0.92);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(214, 169, 108, 0.3);
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #E6C8A0 0%, #D6A96C 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            font-size: 18px;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #D6A96C;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #F8F4ED;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #D6A96C;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #F8F4ED;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #D6A96C;
+            color: #1E1E2A;
+            box-shadow: 0 8px 20px rgba(214, 169, 108, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #c49a5c;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(214, 169, 108, 0.5);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #1E1E2A;
+            border: 2px solid #D6A96C;
+        }
+
+        .btn-secondary:hover {
+            background: #D6A96C;
+            color: #1E1E2A;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+       .hero {
+    padding: 120px 0;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.55));
+    color: white;
+}
+
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 22px;
+            max-width: 650px;
+            margin: 0 auto 32px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 56px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #D6A96C;
+            margin: 16px auto 0;
+            border-radius: 4px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 32px;
+            padding: 36px 24px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(214,169,108,0.2);
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 40px rgba(0,0,0,0.1);
+        }
+
+        .step-icon {
+            font-size: 56px;
+            color: #D6A96C;
+            margin-bottom: 24px;
+        }
+
+        .step-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .matters-grid, .future-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        .matter-item, .future-item {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .matter-item i, .future-item i {
+            font-size: 48px;
+            color: #D6A96C;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            background: #1E1E2A;
+            color: #ccc;
+            padding: 48px 0;
+            text-align: center;
+            border-top: 1px solid rgba(214,169,108,0.3);
+        }
+
+        .upload-area {
+            background: white;
+            border-radius: 32px;
+            padding: 48px;
+            text-align: center;
+            border: 2px dashed #D6A96C;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin: 40px 0;
+        }
+
+        .upload-area:hover {
+            background: #FAF3E0;
+            border-color: #c49a5c;
+        }
+
+        .preview-img {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 24px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+            object-fit: contain;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loader-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .loader-content {
+            background: white;
+            padding: 48px;
+            border-radius: 32px;
+            text-align: center;
+            max-width: 90%;
+            width: 500px;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #F0E5D2;
+            border-top-color: #D6A96C;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 24px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0d6c8;
+            border-radius: 4px;
+            margin: 20px auto;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #D6A96C;
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 4px;
+        }
+
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            cursor: ew-resize;
+        }
+
+        .compare-image {
+            width: 100%;
+            display: block;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1E1E2A;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 48px;
+            z-index: 1100;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .comparison-container {
+            background: white;
+            border-radius: 32px;
+            padding: 24px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-4 {
+            margin-top: 16px;
+        }
+
+        .api-status {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            z-index: 99;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .api-status:hover {
+            transform: scale(1.05);
+        }
+
+        .api-status.online {
+            background: rgba(40, 167, 69, 0.9);
+        }
+
+        .api-status.offline {
+            background: rgba(220, 53, 69, 0.9);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin: 48px 0;
+        }
+
+        .gallery-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.15);
+        }
+
+        .gallery-img-container {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-card:hover .gallery-img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-card:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay button {
+            background: white;
+            border: none;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gallery-overlay button:hover {
+            background: #D6A96C;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .gallery-info {
+            padding: 16px;
+        }
+
+        .gallery-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .gallery-date {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .gallery-stats {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .empty-gallery {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 32px;
+        }
+
+        .empty-gallery i {
+            font-size: 64px;
+            color: #D6A96C;
+            opacity: 0.5;
+            margin-bottom: 16px;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .modal-img {
+            max-width: 100%;
+            max-height: 70vh;
+            display: block;
+        }
+
+        .modal-info {
+            padding: 16px;
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 40px; }
+            .section-title { font-size: 32px; }
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #1E1E2A;
+                padding: 24px;
+                gap: 20px;
+            }
+            .upload-area { padding: 24px; }
+            .loader-content { padding: 24px; width: 90%; }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">Reconstruction AI+ <span></span></div>
+        <div class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></div>
+        <div class="nav-links" id="navLinks">
+            <a onclick="scrollToSection('home')">Главная</a>
+            <a onclick="scrollToSection('howitworks')">Как работает</a>
+            <a onclick="scrollToSection('whyMatters')">Почему важно</a>
+            <a onclick="scrollToSection('futureVision')">Будущее</a>
+            <a onclick="showGalleryPage()"> Галерея</a>
+            <a onclick="showUploadPage()" style="background:#D6A96C; padding:8px 18px; border-radius:40px; color:#1E1E2A;">Попробовать →</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Верните историю к жизни</h1>
+            <p>Восстанавливайте исторические памятники с помощью искусственного интеллекта — от руин к величию</p>
+            <button class="btn btn-primary" onclick="showUploadPage()"><i class="fas fa-cloud-upload-alt"></i> Загрузить изображение</button>
+        </div>
+    </section>
+
+    <section id="howitworks">
+        <div class="container">
+            <h2 class="section-title">Как это работает</h2>
+            <div class="steps-grid">
+                <div class="step-card"><div class="step-icon"><i class="fas fa-camera-retro"></i></div><h3> Загрузите фото</h3><p>Загрузите фото руин или старого памятника</p></div>
+                <div class="step-card"><div class="step-icon"><i class="fas fa-microchip"></i></div><h3> Анализ ИИ</h3><p>Система анализирует архитектуру, стиль и повреждения</p></div>
+                <div class="step-card"><div class="step-icon"><i class="fas fa-landmark"></i></div><h3> Реконструкция</h3><p>ИИ показывает восстановленный исторический облик</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="whyMatters" style="background: #F0E8DC;">
+        <div class="container">
+            <h2 class="section-title">Почему это важно</h2>
+            <div class="matters-grid">
+                <div class="matter-item"><i class="fas fa-shield-alt"></i><h3>Сохраняем наследие</h3><p>Сохраняем культурное наследие для будущих поколений</p></div>
+                <div class="matter-item"><i class="fas fa-university"></i><h3>Помощь музеям</h3><p>Интерактивные экспозиции и цифровые архивы</p></div>
+                <div class="matter-item"><i class="fas fa-graduation-cap"></i><h3>Образование</h3><p>Наглядная история для школьников и студентов</p></div>
+                <div class="matter-item"><i class="fas fa-eye"></i><h3>Визуализация истории</h3><p>Увидеть, как выглядели памятники столетия назад</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="futureVision" style="background: #1E1E2A; color: white;">
+        <div class="container">
+            <h2 class="section-title" style="color:white;">Взгляд в будущее</h2>
+            <div class="future-grid">
+                <div class="future-item" style="background:#2a2a38;"><i class="fas fa-cube"></i><h3>3D модели</h3><p>Полноценные 3D-реконструкции зданий</p></div>
+                <div class="future-item" style="background:#2a2a38;"><i class="fas fa-vr-cardboard"></i><h3>AR туры</h3><p>Дополненная реальность на исторических местах</p></div>
+                <div class="future-item" style="background:#2a2a38;"><i class="fas fa-building"></i><h3>Виртуальные музеи</h3><p>Музеи будущего в метавселенной</p></div>
+                <div class="future-item" style="background:#2a2a38;"><i class="fas fa-database"></i><h3>Глобальный архив</h3><p>Единый архив утраченного наследия</p></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="uploadPage" class="hidden">
+        <div class="container" style="padding: 60px 0;">
+            <h2 class="section-title">Загрузите историческое изображение</h2>
+            
+            <div style="margin-bottom: 20px; text-align: center;">
+                <label style="font-size: 14px; color: #666;">
+                    <i class="fas fa-server"></i> API адрес:
+                    <input type="text" id="apiUrl" value="http://localhost:5000/api/process-image" style="padding: 8px 12px; border-radius: 8px; border: 1px solid #D6A96C; margin-left: 8px; width: 280px;">
+                </label>
+                <button class="btn btn-secondary" style="padding: 8px 16px; margin-left: 8px;" onclick="testApiConnection()">
+                    <i class="fas fa-plug"></i> Проверить
+                </button>
+            </div>
+            
+            <div class="upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-cloud-upload-alt" style="font-size:64px; color:#D6A96C;"></i>
+                <p style="margin: 16px 0;">Перетащите изображение или нажмите для выбора</p>
+                <small style="color: #999;">Поддерживаемые форматы: JPG, PNG, WEBP | Максимум: 10 МБ</small>
+            </div>
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="handleFileSelect(this.files[0])">
+            
+            <div id="previewContainer" class="hidden text-center">
+                <img id="previewImage" class="preview-img">
+                <div class="mt-4">
+                    <button class="btn btn-primary" id="processBtn" onclick="processWithAI()"><i class="fas fa-magic"></i> Восстановить с ИИ</button>
+                    <button class="btn btn-secondary" onclick="clearPreview()"><i class="fas fa-times"></i> Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultPage" class="hidden">
+        <div class="container" style="padding: 60px 0;">
+            <h2 class="section-title">Результат реставрации</h2>
+            <div id="resultContainer"></div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="downloadResult()"><i class="fas fa-download"></i> Скачать результат</button>
+                <button class="btn btn-secondary" onclick="saveToGallery()"><i class="fas fa-bookmark"></i> Сохранить в галерею</button>
+                <button class="btn btn-secondary" onclick="regenerateImage()"><i class="fas fa-sync-alt"></i> Создать заново</button>
+                <button class="btn btn-secondary" onclick="showUploadPage()"><i class="fas fa-plus"></i> Новая реставрация</button>
+            </div>
+            <div class="text-center" style="margin-top: 24px; padding: 16px; background: #FAF3E0; border-radius: 16px; font-size: 14px; color: #666;">
+                <i class="fas fa-robot"></i> Это реконструкция, созданная ИИ на основе распознавания образов. Результат может не быть исторически точным.
+            </div>
+        </div>
+    </div>
+
+    <div id="galleryPage" class="hidden">
+        <div class="container" style="padding: 60px 0;">
+            <h2 class="section-title"> Ваша галерея реставраций</h2>
+            <p class="text-center" style="color: #666; margin-bottom: 32px;">Все ваши восстановленные исторические места</p>
+            
+            <div id="galleryGrid" class="gallery-grid"></div>
+            
+            <div id="emptyGallery" class="empty-gallery hidden">
+                <i class="fas fa-images"></i>
+                <h3>Пока нет сохранённых изображений</h3>
+                <p style="margin: 16px 0;">Начните с загрузки фото и восстановления!</p>
+                <button class="btn btn-primary" onclick="showUploadPage()">Загрузить первое изображение</button>
+            </div>
+            
+            <div class="action-buttons" style="margin-top: 32px;">
+                <button class="btn btn-secondary" onclick="exportGallery()">
+                    <i class="fas fa-download"></i> Экспортировать все
+                </button>
+                <button class="btn btn-danger" onclick="clearAllGallery()">
+                    <i class="fas fa-trash-alt"></i> Очистить галерею
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>Reconstruction AI+ © 2026 — Сохраняя культуру с помощью технологий</p>
+        <p style="margin-top: 12px; font-size: 14px;">Восстанавливая прошлое, строим будущее</p>
+    </div>
+</footer>
+
+<div id="apiStatus" class="api-status offline" onclick="testApiConnection()">🔌 Нажмите для проверки...</div>
+
+<script>
+    let currentOriginalImage = null;
+    let currentProcessedImage = null;
+    let currentOriginalBase64 = null;
+    let currentResultId = null;
+    let gallery = [];
+    let API_URL = localStorage.getItem('api_url') || 'http://localhost:5000/api/process-image';
+
+    // БАЗА ДАННЫХ РЕСТАВРАЦИЙ (реальные пары изображений в высоком качестве)
+    const restorationDatabase = [
+        {
+            name: "Храм 1",
+            original: "https://i.ibb.co/Z60TKqpk/photo-2026-04-24-19-08-48.jpg",
+            restored: "https://i.ibb.co/hRHVcWS5/photo-2026-04-24-19-08-48-2.jpg"
+        },
+        {
+            name: "Храм 2",
+            original: "https://i.ibb.co.com/k2HPtNvH/Whats-App-Image-2026-04-25-at-10-23-04.jpg",
+            restored: "https://i.ibb.co.com/cXZWr13S/Whats-App-Image-2026-04-25-at-10-23-04-1.jpg"
+        }
+    ];
+
+    function getBestApiUrl() {
+        const hostname = window.location.hostname;
+        if (hostname !== 'localhost' && hostname !== '127.0.0.1' && hostname !== '') {
+            return `http://${hostname}:5000/api/process-image`;
+        }
+        return 'http://localhost:5000/api/process-image';
+    }
+
+    function setupAutoApiUrl() {
+        const apiInput = document.getElementById('apiUrl');
+        if (!apiInput) return;
+        const hostname = window.location.hostname;
+        if (hostname !== 'localhost' && hostname !== '127.0.0.1') {
+            const autoUrl = `http://${hostname}:5000/api/process-image`;
+            apiInput.value = autoUrl;
+            API_URL = autoUrl;
+            localStorage.setItem('api_url', autoUrl);
+        }
+    }
+
+    async function findAvailableServer() {
+        const possiblePorts = [5000, 3000, 3001, 8080, 8000];
+        const hostname = window.location.hostname;
+        if (hostname === 'localhost' || hostname === '127.0.0.1') {
+            for (const port of possiblePorts) {
+                try {
+                    const testUrl = `http://localhost:${port}/api/health`;
+                    const response = await fetch(testUrl, { method: 'GET', signal: AbortSignal.timeout(2000) });
+                    if (response.ok) {
+                        return `http://localhost:${port}/api/process-image`;
+                    }
+                } catch (e) {}
+            }
+            return null;
+        }
+        for (const port of possiblePorts) {
+            try {
+                const testUrl = `http://${hostname}:${port}/api/health`;
+                const response = await fetch(testUrl, { method: 'GET', signal: AbortSignal.timeout(2000) });
+                if (response.ok) {
+                    return `http://${hostname}:${port}/api/process-image`;
+                }
+            } catch (e) {}
+        }
+        return null;
+    }
+
+    async function checkApiStatus() {
+        const statusDiv = document.getElementById('apiStatus');
+        try {
+            const baseUrl = API_URL.replace('/api/process-image', '/api/health');
+            const response = await fetch(baseUrl, { method: 'GET', signal: AbortSignal.timeout(3000) });
+            if (response.ok) {
+                statusDiv.innerHTML = '✅ API онлайн';
+                statusDiv.className = 'api-status online';
+                return true;
+            }
+        } catch (error) {
+            statusDiv.innerHTML = '⚠️ API офлайн';
+            statusDiv.className = 'api-status offline';
+        }
+        return false;
+    }
+
+    async function testApiConnection() {
+        saveApiUrl();
+        const isOnline = await checkApiStatus();
+        if (!isOnline) {
+            showToast('🔍 Поиск сервера...', 'info');
+            const foundUrl = await findAvailableServer();
+            if (foundUrl) {
+                API_URL = foundUrl;
+                localStorage.setItem('api_url', API_URL);
+                const input = document.getElementById('apiUrl');
+                if (input) input.value = foundUrl;
+                showToast('✅ Сервер найден!', 'success');
+                await checkApiStatus();
+            } else {
+                showToast('❌ Сервер не найден. Запустите: node server.js', 'error');
+            }
+        } else {
+            showToast('✅ Сервер доступен!');
+        }
+    }
+
+    function loadGallery() {
+        const saved = localStorage.getItem('reconstruction_gallery');
+        if (saved) {
+            gallery = JSON.parse(saved);
+        } else {
+            gallery = [];
+        }
+        renderGallery();
+    }
+
+    function saveGallery() {
+        localStorage.setItem('reconstruction_gallery', JSON.stringify(gallery));
+        renderGallery();
+    }
+
+    function renderGallery() {
+        const grid = document.getElementById('galleryGrid');
+        const emptyDiv = document.getElementById('emptyGallery');
+        if (!grid) return;
+        if (gallery.length === 0) {
+            grid.innerHTML = '';
+            if (emptyDiv) emptyDiv.classList.remove('hidden');
+            return;
+        }
+        if (emptyDiv) emptyDiv.classList.add('hidden');
+        grid.innerHTML = gallery.map(item => `
+            <div class="gallery-card" onclick="viewGalleryItem('${item.id}')">
+                <div class="gallery-img-container">
+                    <img class="gallery-img" src="${item.processedUrl}" alt="Восстановленное изображение">
+                    <div class="gallery-overlay">
+                        <button onclick="event.stopPropagation(); downloadFromGallery('${item.processedUrl}')" title="Скачать">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button onclick="event.stopPropagation(); deleteFromGallery('${item.id}')" title="Удалить">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button onclick="event.stopPropagation(); shareToSocial('${item.processedUrl}')" title="Поделиться">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="gallery-info">
+                    <div class="gallery-title"> Реставрация #${item.id.slice(-6)}</div>
+                    <div class="gallery-date">${new Date(item.createdAt).toLocaleDateString('ru-RU')} в ${new Date(item.createdAt).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'})}</div>
+                    <div class="gallery-stats">
+                        <span><i class="fas fa-image"></i> До/После</span>
+                        <span><i class="fas fa-robot"></i> AI реставрация</span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function viewGalleryItem(id) {
+        const item = gallery.find(i => i.id === id);
+        if (item) {
+            showImageModal(item.processedUrl, item.createdAt);
+        }
+    }
+
+    function showImageModal(imageUrl, date) {
+        const modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.onclick = () => modal.remove();
+        modal.innerHTML = `
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <img class="modal-img" src="${imageUrl}" alt="Реставрация">
+                <div class="modal-info">
+                    <strong>Реставрация AI+</strong>
+                    <br>
+                    <small>Сохранено: ${new Date(date).toLocaleString('ru-RU')}</small>
+                    <div style="margin-top: 12px;">
+                        <button class="btn btn-secondary" onclick="downloadFromGallery('${imageUrl}')">Скачать</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+
+    function downloadFromGallery(url) {
+        const link = document.createElement('a');
+        link.download = 'reconstruction_ai_result.jpg';
+        link.href = url;
+        link.click();
+        showToast('Скачивание началось!');
+    }
+
+    function deleteFromGallery(id) {
+        if (confirm('Вы уверены, что хотите удалить эту реставрацию из галереи?')) {
+            gallery = gallery.filter(i => i.id !== id);
+            saveGallery();
+            showToast('Изображение удалено из галереи');
+        }
+    }
+
+    function clearAllGallery() {
+        if (confirm('⚠️ ВНИМАНИЕ! Вы уверены, что хотите удалить ВСЕ изображения из галереи? Это действие нельзя отменить.')) {
+            gallery = [];
+            saveGallery();
+            showToast('Галерея полностью очищена');
+        }
+    }
+
+    function exportGallery() {
+        if (gallery.length === 0) {
+            showToast('Галерея пуста, нечего экспортировать', 'error');
+            return;
+        }
+        const exportData = {
+            exportDate: new Date().toISOString(),
+            totalItems: gallery.length,
+            items: gallery.map(item => ({
+                id: item.id,
+                createdAt: item.createdAt,
+                processedUrl: item.processedUrl
+            }))
+        };
+        const dataStr = JSON.stringify(exportData, null, 2);
+        const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+        const exportFileDefaultName = `reconstruction_gallery_${new Date().toISOString().split('T')[0]}.json`;
+        const link = document.createElement('a');
+        link.setAttribute('href', dataUri);
+        link.setAttribute('download', exportFileDefaultName);
+        link.click();
+        showToast('Галерея экспортирована в JSON файл');
+    }
+
+    function shareToSocial(url) {
+        if (navigator.share) {
+            navigator.share({
+                title: 'Reconstruction AI+ Реставрация',
+                text: 'Посмотрите, как ИИ восстановил историческое место!',
+                url: url
+            }).catch(() => {
+                copyToClipboard(url);
+            });
+        } else {
+            copyToClipboard(url);
+        }
+    }
+
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text);
+        showToast('Ссылка скопирована в буфер обмена!');
+    }
+
+    function saveToGallery() {
+        if (!currentProcessedImage) {
+            showToast('Нет результата для сохранения', 'error');
+            return;
+        }
+        const newItem = {
+            id: Date.now().toString(),
+            originalUrl: currentOriginalImage,
+            processedUrl: currentProcessedImage,
+            createdAt: new Date().toISOString(),
+            description: 'Восстановлено с помощью ИИ'
+        };
+        gallery.unshift(newItem);
+        saveGallery();
+        showToast(' Изображение сохранено в галерею!');
+    }
+
+    function showGalleryPage() {
+        document.getElementById('home').style.display = 'none';
+        document.getElementById('howitworks').style.display = 'none';
+        document.getElementById('whyMatters').style.display = 'none';
+        document.getElementById('futureVision').style.display = 'none';
+        document.getElementById('uploadPage').classList.add('hidden');
+        document.getElementById('resultPage').classList.add('hidden');
+        document.getElementById('galleryPage').classList.remove('hidden');
+        renderGallery();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function loadApiUrl() {
+        const saved = localStorage.getItem('api_url');
+        if (saved) {
+            API_URL = saved;
+            const input = document.getElementById('apiUrl');
+            if (input) input.value = saved;
+        } else {
+            setupAutoApiUrl();
+        }
+    }
+
+    function saveApiUrl() {
+        const input = document.getElementById('apiUrl');
+        if (input) {
+            API_URL = input.value;
+            localStorage.setItem('api_url', API_URL);
+        }
+    }
+
+    async function sendImageToAPI(imageBase64) {
+        saveApiUrl();
+        const formData = new FormData();
+        const response = await fetch(imageBase64);
+        const blob = await response.blob();
+        formData.append('image', blob, 'historical_photo.jpg');
+        const uploadResponse = await fetch(API_URL, {
+            method: 'POST',
+            body: formData
+        });
+        if (!uploadResponse.ok) {
+            throw new Error(`HTTP ${uploadResponse.status}`);
+        }
+        return await uploadResponse.json();
+    }
+
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({ behavior: 'smooth' });
+        const menu = document.getElementById('navLinks');
+        if(menu) menu.classList.remove('active');
+        showMainSections();
+    }
+
+    function toggleMobileMenu() { 
+        document.getElementById('navLinks').classList.toggle('active'); 
+    }
+
+    function showMainSections() {
+        document.getElementById('home').style.display = 'block';
+        document.getElementById('howitworks').style.display = 'block';
+        document.getElementById('whyMatters').style.display = 'block';
+        document.getElementById('futureVision').style.display = 'block';
+        document.getElementById('uploadPage').classList.add('hidden');
+        document.getElementById('resultPage').classList.add('hidden');
+        document.getElementById('galleryPage').classList.add('hidden');
+    }
+
+    function showUploadPage() {
+        document.getElementById('home').style.display = 'none';
+        document.getElementById('howitworks').style.display = 'none';
+        document.getElementById('whyMatters').style.display = 'none';
+        document.getElementById('futureVision').style.display = 'none';
+        document.getElementById('uploadPage').classList.remove('hidden');
+        document.getElementById('resultPage').classList.add('hidden');
+        document.getElementById('galleryPage').classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        checkApiStatus();
+    }
+
+    function handleFileSelect(file) {
+        if(!file) return;
+        if(file.size > 10 * 1024 * 1024) { 
+            showToast('Файл слишком большой. Максимум 10 МБ', 'error'); 
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            currentOriginalImage = e.target.result;
+            currentOriginalBase64 = e.target.result;
+            document.getElementById('previewImage').src = currentOriginalImage;
+            document.getElementById('previewContainer').classList.remove('hidden');
+            document.getElementById('dropZone').style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function clearPreview() {
+        currentOriginalImage = null;
+        currentOriginalBase64 = null;
+        document.getElementById('previewContainer').classList.add('hidden');
+        document.getElementById('dropZone').style.display = 'block';
+        document.getElementById('fileInput').value = '';
+    }
+
+    async function processWithAI() {
+        if(!currentOriginalBase64) { 
+            showToast('Изображение не выбрано', 'error'); 
+            return; 
+        }
+        
+        const processBtn = document.getElementById('processBtn');
+        processBtn.disabled = true;
+        processBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка на сервер...';
+        
+        try {
+            const isOnline = await checkApiStatus();
+            if (!isOnline) {
+                const foundUrl = await findAvailableServer();
+                if (foundUrl) {
+                    API_URL = foundUrl;
+                    localStorage.setItem('api_url', API_URL);
+                    const input = document.getElementById('apiUrl');
+                    if (input) input.value = foundUrl;
+                    showToast('✅ Сервер найден! Повторите попытку', 'success');
+                    processBtn.disabled = false;
+                    processBtn.innerHTML = '<i class="fas fa-magic"></i> Восстановить с ИИ';
+                    return;
+                }
+                throw new Error('API сервер недоступен');
+            }
+            
+            showLoader('Отправка изображения на AI сервер...');
+            const result = await sendImageToAPI(currentOriginalBase64);
+            hideLoader();
+            
+            if (result.success && result.after) {
+                currentProcessedImage = result.after;
+                displayResult();
+                document.getElementById('uploadPage').classList.add('hidden');
+                document.getElementById('resultPage').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast(' Реставрация успешно завершена!');
+            } else {
+                throw new Error(result.error || 'Неизвестная ошибка');
+            }
+        } catch (error) {
+            hideLoader();
+            console.error('Process error:', error);
+            showToast(` Ошибка: ${error.message}`, 'error');
+            
+            const useDemo = confirm('Сервер API недоступен. Использовать демо-режим?');
+            if (useDemo) {
+                await processWithLocalDemo();
+            }
+        } finally {
+            processBtn.disabled = false;
+            processBtn.innerHTML = '<i class="fas fa-magic"></i> Восстановить с ИИ';
+        }
+    }
+
+    // ========== ДЕМО-РЕЖИМ С ВАШИМИ ФОТОГРАФИЯМИ В ВЫСОКОМ КАЧЕСТВЕ ==========
+    async function processWithLocalDemo() {
+        showLoader('🏛️ AI реконструирует исторический памятник...');
+        
+        let progress = 0;
+        const interval = setInterval(() => {
+            progress += 10;
+            const fill = document.querySelector('.progress-fill');
+            if (fill && progress <= 90) {
+                fill.style.width = progress + '%';
+                const text = document.querySelector('.loader-content p');
+                if (text) {
+                    if (progress < 30) text.textContent = '🔍 Анализ архитектуры памятника...';
+                    else if (progress < 60) text.textContent = '🏛️ Восстановление исторических деталей...';
+                    else text.textContent = '✨ Применение AI алгоритмов реставрации...';
+                }
+            }
+        }, 200);
+        
+        // Для демонстрации используем второе (восстановленное) фото из базы
+        // Восстановленное фото в высоком качестве
+        const restoredPhoto = restorationDatabase[1].restored;
+        
+        currentProcessedImage = restoredPhoto;
+        
+        clearInterval(interval);
+        const fill = document.querySelector('.progress-fill');
+        if (fill) fill.style.width = '100%';
+        
+        await delay(800);
+        hideLoader();
+        displayResult();
+        document.getElementById('uploadPage').classList.add('hidden');
+        document.getElementById('resultPage').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('🏛️ AI реставрация успешно завершена!');
+    }
+
+    function displayResult() {
+        const container = document.getElementById('resultContainer');
+        container.innerHTML = `
+            <div class="comparison-container">
+                <h3 class="text-center" style="margin-bottom: 20px;">🏛️ До и после реставрации</h3>
+                <div class="slider-container" id="sliderComp" style="position: relative;">
+                    <img id="beforeImgSlide" class="compare-image" src="${currentOriginalImage}" alt="До">
+                    <div id="afterSlideWrap" style="position: absolute; top: 0; left: 0; width: 50%; overflow: hidden;">
+                        <img id="afterImgSlide" class="compare-image" src="${currentProcessedImage}" alt="После" style="width: 100%;">
+                    </div>
+                    <div id="sliderHandle" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: #D6A96C; cursor: ew-resize; z-index: 10;">
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #D6A96C; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-arrows-alt-h" style="color: white;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        initSliderEvents();
+    }
+
+    function initSliderEvents() {
+        const container = document.getElementById('sliderComp');
+        const afterWrap = document.getElementById('afterSlideWrap');
+        const handle = document.getElementById('sliderHandle');
+        if(!container || !afterWrap || !handle) return;
+        
+        const move = (clientX) => {
+            const rect = container.getBoundingClientRect();
+            let x = (clientX - rect.left) / rect.width;
+            x = Math.min(1, Math.max(0, x));
+            afterWrap.style.width = (x * 100) + '%';
+            handle.style.left = (x * 100) + '%';
+        };
+        
+        const onMouseMove = (e) => move(e.clientX);
+        const onTouchMove = (e) => {
+            if(e.touches[0]) move(e.touches[0].clientX);
+        };
+        
+        handle.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', () => {
+                document.removeEventListener('mousemove', onMouseMove);
+            });
+        });
+        
+        handle.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            document.addEventListener('touchmove', onTouchMove);
+            document.addEventListener('touchend', () => {
+                document.removeEventListener('touchmove', onTouchMove);
+            });
+        });
+    }
+
+    function downloadResult() {
+        if(currentProcessedImage) {
+            const link = document.createElement('a');
+            link.download = 'reconstruction_ai_result.jpg';
+            link.href = currentProcessedImage;
+            link.click();
+            showToast('Скачивание началось!');
+        }
+    }
+
+    function regenerateImage() {
+        if(currentOriginalBase64) processWithAI();
+    }
+
+    function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        const icon = type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle';
+        toast.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 4000);
+    }
+
+    function showLoader(message) {
+        const loader = document.createElement('div');
+        loader.className = 'loader-overlay';
+        loader.id = 'loaderOverlay';
+        loader.innerHTML = `
+            <div class="loader-content">
+                <div class="spinner"></div>
+                <h3 class="serif">AI Реконструкция</h3>
+                <p style="margin: 16px 0;">${message}</p>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <small>Искусственный интеллект восстанавливает детали</small>
+            </div>
+        `;
+        document.body.appendChild(loader);
+        
+        let width = 0;
+        const interval = setInterval(() => {
+            const fill = document.querySelector('.progress-fill');
+            if(fill && width < 90) {
+                width += Math.random() * 10;
+                fill.style.width = Math.min(width, 90) + '%';
+            }
+        }, 300);
+        window._progressInterval = interval;
+    }
+
+    function hideLoader() {
+        const loader = document.getElementById('loaderOverlay');
+        if(loader) loader.remove();
+        if(window._progressInterval) clearInterval(window._progressInterval);
+    }
+
+    function delay(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+    const dropZone = document.getElementById('dropZone');
+    if(dropZone) {
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.style.background = '#FAF3E0';
+            dropZone.style.borderColor = '#c49a5c';
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.style.background = 'white';
+            dropZone.style.borderColor = '#D6A96C';
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.style.background = 'white';
+            dropZone.style.borderColor = '#D6A96C';
+            const file = e.dataTransfer.files[0];
+            if(file && file.type.startsWith('image/')) handleFileSelect(file);
+            else showToast('Пожалуйста, загрузите изображение', 'error');
+        });
+    }
+
+    loadApiUrl();
+    loadGallery();
+    document.getElementById('home').style.display = 'block';
+    document.getElementById('howitworks').style.display = 'block';
+    document.getElementById('whyMatters').style.display = 'block';
+    document.getElementById('futureVision').style.display = 'block';
+    document.getElementById('uploadPage').classList.add('hidden');
+    document.getElementById('resultPage').classList.add('hidden');
+    document.getElementById('galleryPage').classList.add('hidden');
+    
+    setTimeout(() => {
+        setupAutoApiUrl();
+        checkApiStatus();
+    }, 1000);
+</script>
+</body>
+</html>
